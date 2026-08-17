@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | FoodExpress</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold text-warning" href="/">
+                🍔 FoodExpress
+            </a>
+
+            <div>
+
+                <a href="/menu" class="btn btn-outline-light me-2">
+                    Menu
+                </a>
+
+                <a href="/cart" class="btn btn-outline-light me-2">
+                    Cart
+                </a>
+
+                <a href="/orders" class="btn btn-warning">
+                    Orders
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- Profile -->
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-6">
+
+                <div class="card shadow">
+
+                    <div class="card-body text-center">
+
+                        <img
+                        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                        width="130"
+                        class="rounded-circle mb-3">
+
+                        <h2 id="userName">
+                            Guest User
+                        </h2>
+
+                        <p class="text-muted">
+                            FoodExpress Customer
+                        </p>
+
+                        <hr>
+
+                        <div class="text-start">
+
+                            <h5>
+
+                                <i class="fa-solid fa-user text-warning"></i>
+
+                                Name
+
+                            </h5>
+
+                            <p id="profileName">
+
+                                Guest User
+
+                            </p>
+
+                            <h5>
+
+                                <i class="fa-solid fa-envelope text-warning"></i>
+
+                                Email
+
+                            </h5>
+
+                            <p id="profileEmail">
+
+                                guest@gmail.com
+
+                            </p>
+
+                            <h5>
+
+                                <i class="fa-solid fa-phone text-warning"></i>
+
+                                Phone
+
+                            </h5>
+
+                            <p id="profilePhone">
+
+                                9876543210
+
+                            </p>
+
+                            <h5>
+
+                                <i class="fa-solid fa-location-dot text-warning"></i>
+
+                                Address
+
+                            </h5>
+
+                            <p id="profileAddress">
+
+                                Nagpur, Maharashtra
+
+                            </p>
+
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+
+                            <button
+                            class="btn btn-warning"
+                            onclick="editProfile()">
+
+                            Edit Profile
+
+                            </button>
+
+                            <button
+                            class="btn btn-danger"
+                            onclick="logout()">
+
+                            Logout
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+
+let profile = JSON.parse(localStorage.getItem("profile"));
+
+if(profile){
+
+document.getElementById("userName").innerHTML=profile.name;
+
+document.getElementById("profileName").innerHTML=profile.name;
+
+document.getElementById("profileEmail").innerHTML=profile.email;
+
+document.getElementById("profilePhone").innerHTML=profile.phone;
+
+document.getElementById("profileAddress").innerHTML=profile.address;
+
+}
+
+function editProfile(){
+
+let name=prompt("Enter Name",document.getElementById("profileName").innerHTML);
+
+let email=prompt("Enter Email",document.getElementById("profileEmail").innerHTML);
+
+let phone=prompt("Enter Phone",document.getElementById("profilePhone").innerHTML);
+
+let address=prompt("Enter Address",document.getElementById("profileAddress").innerHTML);
+
+let profile={
+
+name:name,
+
+email:email,
+
+phone:phone,
+
+address:address
+
+};
+
+localStorage.setItem("profile",JSON.stringify(profile));
+
+location.reload();
+
+}
+
+function logout(){
+
+localStorage.removeItem("profile");
+
+alert("Logged Out Successfully");
+
+window.location.href="/login";
+
+}
+
+</script>
+
+</body>
+
+</html>

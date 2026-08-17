@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Orders | FoodExpress</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="/css/style.css">
+
+<style>
+
+body{
+    background:#f5f5f5;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Main Order Card */
+
+.track-card{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.10);
+    margin-bottom:20px;
+}
+
+/* Header */
+
+.track-header{
+    background:linear-gradient(135deg,#522959,#824D69);
+    padding:25px;
+    color:#fff;
+}
+
+/* Timeline */
+
+.timeline{
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    margin:40px 0;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:8%;
+    top:22px;
+    width:84%;
+    height:5px;
+    background:#ddd;
+    z-index:0;
+}
+
+.step{
+    width:25%;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.circle{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    background:#d9d9d9;
+    color:#fff;
+    font-size:18px;
+}
+
+.done .circle{
+    background:#28a745;
+}
+
+.active .circle{
+    background:#ffc107;
+}
+
+/* Driver */
+
+.driver-box{
+    background:#fff9e8;
+    padding:25px;
+    border-radius:15px;
+    margin-top:25px;
+}
+
+.driver-box img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+}
+
+/* Map */
+
+.map-box iframe{
+    border-radius:15px;
+}
+
+/* Order Details */
+
+.order-details p{
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.order-details ul{
+    font-size:18px;
+}
+
+/* Total */
+
+.total{
+    font-size:34px;
+    font-weight:700;
+    color:#198754;
+}
+
+/* Buttons */
+
+.btn-track{
+    padding:12px 24px;
+    border-radius:10px;
+}
+
+/* Previous Orders Button */
+
+.previous-btn-box{
+    margin-top:15px;
+    margin-bottom:40px;
+}
+
+.previous-btn{
+    padding:13px 28px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* Previous Orders Section */
+
+#previousOrdersSection{
+    display:none;
+}
+
+.previous-card{
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.10);
+    margin-bottom:25px;
+    overflow:hidden;
+}
+
+.previous-header{
+    background:linear-gradient(135deg,#522959,#824D69);
+    color:white;
+    padding:18px 22px;
+}
+
+.previous-body{
+    padding:22px;
+}
+
+.previous-total{
+    font-size:25px;
+    font-weight:700;
+    color:#198754;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold text-warning" href="/">
+🍔 FoodExpress
+</a>
+
+<div>
+
+<a href="/menu" class="btn btn-outline-light me-2">
+
+<i class="fa-solid fa-utensils"></i>
+
+Menu
+
+</a>
+
+<a href="/" class="btn btn-warning">
+
+<i class="fa-solid fa-house"></i>
+
+Home
+
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- ========================= -->
+<!-- MAIN CONTAINER -->
+<!-- ========================= -->
+
+<div class="container py-5">
+
+<h1 class="text-center fw-bold mb-5">
+
+📦 My Orders
+
+</h1>
+
+
+<!-- CURRENT ORDER WILL COME HERE -->
+
+<div id="ordersContainer"></div>
+
+
+<!-- ========================= -->
+<!-- PREVIOUS ORDERS BUTTON -->
+<!-- IMPORTANT: THIS IS OUTSIDE THE ORDER CARD -->
+<!-- ========================= -->
+
+<div class="previous-btn-box">
+
+<button
+type="button"
+class="btn btn-warning previous-btn"
+onclick="showPreviousOrders()">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+📜 Previous Orders
+
+</button>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- PREVIOUS ORDERS SECTION -->
+<!-- ========================= -->
+
+
+</div>
+<script>
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+const container = document.getElementById("ordersContainer");
+
+if (orders.length === 0) {
+
+    container.innerHTML = `
+        <div class="text-center">
+
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
+                width="180">
+
+            <h3 class="mt-3">
+                No Orders Found 😔
+            </h3>
+
+            <a href="/menu" class="btn btn-warning mt-3">
+                Order Food
+            </a>
+
+        </div>
+    `;
+
+} else {
+
+    // Latest order
+    const latestOrder = orders[orders.length - 1];
+
+    // Ordered items
+    let latestItems = "";
+
+    if (latestOrder.items && latestOrder.items.length > 0) {
+
+        latestOrder.items.forEach(food => {
+
+            latestItems += `
+                <li>
+                    ${food.name} - ₹${food.price}
+                </li>
+            `;
+
+        });
+
+    } else {
+
+        latestItems = `
+            <li>No items found</li>
+        `;
+
+    }
+
+
+    // ===============================
+    // DELIVERY PARTNER
+    // ===============================
+
+    function getDriver(address) {
+
+        address = (address || "").toLowerCase();
+
+        if (address.includes("nagpur")) {
+
+            return {
+                name: "Rahul Sharma",
+                phone: "+91 9876543210",
+                vehicle: "MH31 AB1234"
+            };
+
+        }
+
+        if (address.includes("pune")) {
+
+            return {
+                name: "Rohit Patil",
+                phone: "+91 9876500000",
+                vehicle: "MH12 XY4567"
+            };
+
+        }
+
+        if (address.includes("mumbai")) {
+
+            return {
+                name: "Aman Khan",
+                phone: "+91 9876511111",
+                vehicle: "MH01 ZZ7890"
+            };
+
+        }
+
+        if (address.includes("akola")) {
+
+            return {
+                name: "Saurabh Deshmukh",
+                phone: "+91 9876522222",
+                vehicle: "MH30 AA1122"
+            };
+
+        }
+
+        // Default partner
+        return {
+            name: "Rahul Sharma",
+            phone: "+91 9876543210",
+            vehicle: "MH31 AB1234"
+        };
+
+    }
+
+
+    const driver = getDriver(latestOrder.address);
+
+
+    // ===============================
+    // CURRENT ORDER
+    // ===============================
+
+    container.innerHTML = `
+
+        <div class="card track-card">
+
+            <div class="track-header">
+
+                <h2>📦 Current Order</h2>
+
+                <h5>
+                    Status : ${latestOrder.status || "On The Way"}
+                </h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <!-- ORDER TIMELINE -->
+
+                <div class="timeline">
+
+                    <div class="step done">
+
+                        <div class="circle">
+                            <i class="fa fa-check"></i>
+                        </div>
+
+                        <p>Confirmed</p>
+
+                    </div>
+
+
+                    <div class="step done">
+
+                        <div class="circle">
+                            <i class="fa fa-utensils"></i>
+                        </div>
+
+                        <p>Preparing</p>
+
+                    </div>
+
+
+                    <div class="step active">
+
+                        <div class="circle">
+                            <i class="fa fa-motorcycle"></i>
+                        </div>
+
+                        <p>On The Way</p>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <div class="circle">
+                            <i class="fa fa-house"></i>
+                        </div>
+
+                        <p>Delivered</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERY PARTNER -->
+
+                <div class="driver-box">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-8">
+
+                            <h3>
+                                🚴 Delivery Partner
+                            </h3>
+
+                            <p>
+                                <strong>Name :</strong>
+                                ${driver.name}
+                            </p>
+
+                            <p>
+                                <strong>Phone :</strong>
+                                ${driver.phone}
+                            </p>
+
+                            <p>
+                                <strong>Vehicle :</strong>
+                                ${driver.vehicle}
+                            </p>
+
+                            <h4 class="text-success">
+                                Estimated Delivery : 20 Minutes
+                            </h4>
+
+                        </div>
+
+
+                        <div class="col-md-4 text-center">
+
+                            <img
+                                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                                class="rounded-circle">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAP -->
+
+                <div class="map-box mt-4">
+
+                    <iframe
+                        src="https://maps.google.com/maps?q=Nagpur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        width="100%"
+                        height="350"
+                        style="border:0"
+                        loading="lazy">
+                    </iframe>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ORDER DETAILS -->
+
+                <div class="order-details">
+
+                    <p>
+                        <strong>Name :</strong>
+                        ${latestOrder.customer || ""}
+                    </p>
+
+                    <p>
+                        <strong>Phone :</strong>
+                        ${latestOrder.phone || ""}
+                    </p>
+
+                    <p>
+                        <strong>Address :</strong>
+                        ${latestOrder.address || ""}
+                    </p>
+
+                    <p>
+                        <strong>Payment :</strong>
+                        ${latestOrder.payment || ""}
+                    </p>
+
+
+                    <h4 class="mt-4">
+                        Ordered Items
+                    </h4>
+
+
+                    <ul>
+                        ${latestItems}
+                    </ul>
+
+
+                    <div class="total">
+                        ₹${latestOrder.total || 0}
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="mt-4">
+
+                        <button
+                            class="btn btn-success btn-track me-2"
+                            onclick="callDriver()">
+
+                            <i class="fa fa-phone"></i>
+                            Call Driver
+
+                        </button>
+
+
+                        <button
+                            class="btn btn-primary btn-track"
+                            onclick="trackOrder()">
+
+                            <i class="fa fa-location-dot"></i>
+                            Track Order
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREVIOUS ORDERS BUTTON
+             CARD KE BAHAR -->
+
+
+
+        <!-- PREVIOUS ORDERS SECTION -->
+
+        <div
+            id="previousOrdersSection"
+            class="previous-orders-section"
+            style="display:none;">
+
+            <h2 class="fw-bold mb-4">
+                📜 Previous Orders
+            </h2>
+
+            <div id="previousOrdersContainer"></div>
+
+        </div>
+
+    `;
+
+
+    // ===============================
+    // SHOW PREVIOUS ORDERS
+    // ===============================
+
+    function showPreviousOrders() {
+
+        const previousSection =
+            document.getElementById("previousOrdersSection");
+
+        const previousContainer =
+            document.getElementById("previousOrdersContainer");
+
+
+        // Show / hide section
+
+        if (previousSection.style.display === "none") {
+
+            previousSection.style.display = "block";
+
+        } else {
+
+            previousSection.style.display = "none";
+
+            return;
+
+        }
+
+
+        // If only one order exists
+
+        if (orders.length <= 1) {
+
+            previousContainer.innerHTML = `
+
+                <div class="alert alert-info">
+
+                    <i class="fa fa-info-circle"></i>
+
+                    No previous orders available.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        // Remove latest order
+        // because latest order is already shown above
+
+        const previousOrders =
+            orders.slice(0, orders.length - 1);
+
+
+        let previousHTML = "";
+
+
+        previousOrders.reverse().forEach((order, index) => {
+
+            let itemsHTML = "";
+
+
+            if (order.items && order.items.length > 0) {
+
+                order.items.forEach(item => {
+
+                    itemsHTML += `
+                        <li>
+                            ${item.name} - ₹${item.price}
+                        </li>
+                    `;
+
+                });
+
+            } else {
+
+                itemsHTML = `
+                    <li>No items available</li>
+                `;
+
+            }
+
+
+            previousHTML += `
+
+                <div class="card previous-order-card mb-4">
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center mb-3">
+
+                            <h4 class="fw-bold">
+                                📦 Order #${previousOrders.length - index}
+                            </h4>
+
+                            <span class="badge bg-success">
+                                ${order.status || "Delivered"}
+                            </span>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <p>
+                            <strong>Name :</strong>
+                            ${order.customer || ""}
+                        </p>
+
+
+                        <p>
+                            <strong>Phone :</strong>
+                            ${order.phone || ""}
+                        </p>
+
+
+                        <p>
+                            <strong>Address :</strong>
+                            ${order.address || ""}
+                        </p>
+
+
+                        <p>
+                            <strong>Payment :</strong>
+                            ${order.payment || ""}
+                        </p>
+
+
+                        <h5 class="mt-3">
+                            Ordered Items
+                        </h5>
+
+
+                        <ul>
+                            ${itemsHTML}
+                        </ul>
+
+
+                        <div class="previous-total">
+
+                            ₹${order.total || 0}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+
+        previousContainer.innerHTML = previousHTML;
+
+    }
+
+
+    // ===============================
+    // TRACK ORDER
+    // ===============================
+
+    function trackOrder() {
+
+        alert(`
+
+🚚 ORDER TRACKING
+
+Current Status : On The Way
+
+Delivery Partner : ${driver.name}
+
+Phone : ${driver.phone}
+
+Estimated Delivery : 20 Minutes
+
+Location : Near Your Address
+
+        `);
+
+    }
+
+
+    // ===============================
+    // CALL DRIVER
+    // ===============================
+
+    function callDriver() {
+
+        document.getElementById("driverName").innerHTML =
+            driver.name;
+
+        document.getElementById("driverPhone").innerHTML =
+            driver.phone;
+
+        document.getElementById("driverVehicle").innerHTML =
+            driver.vehicle;
+
+        const driverModal =
+            new bootstrap.Modal(
+                document.getElementById("driverModal")
+            );
+
+        driverModal.show();
+
+    }
+
+}
+
+</script>
+<!-- =============================== -->
+<!-- DRIVER DETAILS MODAL -->
+<!-- =============================== -->
+
+<div class="modal fade" id="driverModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+
+                <h5 class="modal-title">
+                    🚴 Delivery Partner
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body text-center">
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                    width="120"
+                    class="rounded-circle mb-3">
+
+
+                <h4 id="driverName"></h4>
+
+
+                <p>
+
+                    <strong>Phone :</strong>
+
+                    <span id="driverPhone"></span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>Vehicle :</strong>
+
+                    <span id="driverVehicle"></span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>Estimated Delivery :</strong>
+
+                    20 Minutes
+
+                </p>
+
+
+                <div class="alert alert-success">
+
+                    Your order is on the way 🚴
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =============================== -->
+<!-- BOOTSTRAP JAVASCRIPT -->
+<!-- =============================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

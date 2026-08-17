@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress | Menu</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-warning" href="/">
+            🍔 FoodExpress
+        </a>
+
+        <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/menu">Menu</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/cart">Cart</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/checkout">Checkout</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/orders">Orders</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/profile">Profile</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= TITLE ================= -->
+
+<div class="container mt-4">
+
+    <h2 class="text-center fw-bold">
+        🍽 Our Menu
+    </h2>
+
+    <p class="text-center text-muted">
+        Choose your favourite food and add it to your cart.
+    </p>
+
+    <div class="row justify-content-center mb-4">
+
+        <div class="col-md-6">
+
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control form-control-lg"
+                placeholder="Search Food...">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOD ITEMS ================= -->
+
+<div class="container">
+
+<div class="row g-4">
+
+<!-- Pizza -->
+
+<div class="col-lg-4 col-md-6 food-item" data-category="pizza">
+<div class="card shadow h-100">
+<img src="/images/pizza.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+<div class="card-body">
+<h3>Cheese Pizza</h3>
+<p>Loaded with cheese.</p>
+<h4 class="text-danger">₹299</h4>
+<button class="btn btn-warning add-cart" data-name="Cheese Pizza" data-price="299">Add To Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Burger -->
+
+<div class="col-lg-4 col-md-6 food-item" data-category="burger">
+<div class="card shadow h-100">
+<img src="/images/burger.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+<div class="card-body">
+<h3>Chicken Burger</h3>
+<p>Juicy burger.</p>
+<h4 class="text-danger">₹199</h4>
+<button class="btn btn-warning add-cart" data-name="Chicken Burger" data-price="199">Add To Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Pasta -->
+
+<div class="col-lg-4 col-md-6 food-item" data-category="pasta">
+<div class="card shadow h-100">
+<img src="/images/pasta.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+<div class="card-body">
+<h3>White Sauce Pasta</h3>
+<p>Creamy pasta.</p>
+<h4 class="text-danger">₹249</h4>
+<button class="btn btn-warning add-cart" data-name="White Sauce Pasta" data-price="249">Add To Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Salad -->
+
+<div class="col-lg-4 col-md-6 food-item" data-category="salad">
+<div class="card shadow h-100">
+<img src="/images/salad.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+<div class="card-body">
+<h3>Fresh Salad</h3>
+<p>Healthy salad.</p>
+<h4 class="text-danger">₹159</h4>
+<button class="btn btn-warning add-cart" data-name="Fresh Salad" data-price="159">Add To Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Fries -->
+
+<div class="col-lg-4 col-md-6 food-item" data-category="fries">
+<div class="card shadow h-100">
+<img src="/images/fries.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+<div class="card-body">
+<h3>French Fries</h3>
+<p>Crispy fries.</p>
+<h4 class="text-danger">₹149</h4>
+<button class="btn btn-warning add-cart" data-name="French Fries" data-price="149">Add To Cart</button>
+</div>
+</div>
+</div>
+
+<!-- Coffee -->
+
+<div class="col-lg-4 col-md-6 food-item" data-category="drinks">
+<div class="card shadow h-100">
+<img src="/images/coffee.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+<div class="card-body">
+<h3>Cold Coffee</h3>
+<p>Refreshing cold coffee.</p>
+<h4 class="text-danger">₹129</h4>
+<button class="btn btn-warning add-cart" data-name="Cold Coffee" data-price="129">Add To Cart</button>
+</div>
+</div>
+</div>
+<!-- Chocolate Cake -->
+<div class="col-lg-4 col-md-6 food-item" data-category="dessert">
+    <div class="card shadow h-100">
+        <img src="/images/cake.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+        <div class="card-body">
+            <h3>Chocolate Cake</h3>
+            <p>Soft chocolate cake with creamy frosting.</p>
+            <h4 class="text-danger">₹179</h4>
+            <button class="btn btn-warning add-cart"
+                data-name="Chocolate Cake"
+                data-price="179">
+                Add To Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Veg Sandwich -->
+<div class="col-lg-4 col-md-6 food-item" data-category="sandwich">
+    <div class="card shadow h-100">
+        <img src="/images/sandwich.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+        <div class="card-body">
+            <h3>Veg Sandwich</h3>
+            <p>Grilled sandwich with vegetables.</p>
+            <h4 class="text-danger">₹149</h4>
+            <button class="btn btn-warning add-cart"
+                data-name="Veg Sandwich"
+                data-price="149">
+                Add To Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Momos -->
+<div class="col-lg-4 col-md-6 food-item" data-category="momos">
+    <div class="card shadow h-100">
+        <img src="/images/momos.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+        <div class="card-body">
+            <h3>Veg Momos</h3>
+            <p>Steamed momos with spicy chutney.</p>
+            <h4 class="text-danger">₹169</h4>
+            <button class="btn btn-warning add-cart"
+                data-name="Veg Momos"
+                data-price="169">
+                Add To Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Paneer Tikka -->
+<div class="col-lg-4 col-md-6 food-item" data-category="paneer">
+    <div class="card shadow h-100">
+        <img src="/images/paneer.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+        <div class="card-body">
+            <h3>Paneer Tikka</h3>
+            <p>Spicy grilled paneer cubes.</p>
+            <h4 class="text-danger">₹249</h4>
+            <button class="btn btn-warning add-cart"
+                data-name="Paneer Tikka"
+                data-price="249">
+                Add To Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Biryani -->
+<div class="col-lg-4 col-md-6 food-item" data-category="biryani">
+    <div class="card shadow h-100">
+        <img src="/images/biryani.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+        <div class="card-body">
+            <h3>Chicken Biryani</h3>
+            <p>Authentic aromatic chicken biryani.</p>
+            <h4 class="text-danger">₹329</h4>
+            <button class="btn btn-warning add-cart"
+                data-name="Chicken Biryani"
+                data-price="329">
+                Add To Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Ice Cream -->
+<div class="col-lg-4 col-md-6 food-item" data-category="dessert">
+    <div class="card shadow h-100">
+        <img src="/images/icecream.jpg" class="card-img-top" style="height:250px;object-fit:cover;">
+        <div class="card-body">
+            <h3>Vanilla Ice Cream</h3>
+            <p>Vanilla ice cream with chocolate syrup.</p>
+            <h4 class="text-danger">₹129</h4>
+            <button class="btn btn-warning add-cart"
+                data-name="Vanilla Ice Cream"
+                data-price="129">
+                Add To Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Search -->
+<script>
+const searchInput = document.getElementById("searchInput");
+
+if(searchInput){
+searchInput.addEventListener("keyup",function(){
+
+const value=this.value.toLowerCase();
+
+document.querySelectorAll(".food-item").forEach(item=>{
+
+const text=item.innerText.toLowerCase();
+
+item.style.display=text.includes(value)?"block":"none";
+
+});
+
+});
+}
+</script>
+
+<!-- Add To Cart -->
+<script>
+document.querySelectorAll(".add-cart").forEach(button=>{
+
+button.addEventListener("click",function(){
+
+const item={
+name:this.dataset.name,
+price:this.dataset.price
+};
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+cart.push(item);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert(item.name+" added to cart!");
+
+});
+
+});
+</script>
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>

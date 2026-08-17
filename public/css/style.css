@@ -1,0 +1,569 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==========================
+   GLOBAL THEME COLORS
+========================== */
+
+:root{
+    --primary:#522959;
+    --secondary:#824D69;
+    --accent:#2A114B;
+    --dark:#180018;
+    --cream:#FAE5D8;
+    --light:#FFF7F4;
+
+    --bg1:#FAE5D8;
+    --bg2:#F6D3E6;
+    --bg3:#D8C6F7;
+    --bg4:#FFF3EA;
+
+    --text:#2d2d2d;
+}
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    transition:.3s;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* ==========================
+   WEBSITE BACKGROUND
+========================== */
+
+body{
+
+    color:var(--text);
+
+    background:
+    radial-gradient(circle at top left,#FAE5D8 0%,transparent 40%),
+
+    radial-gradient(circle at top right,#F2D6F5 0%,transparent 35%),
+
+    radial-gradient(circle at bottom left,#E3D5FF 0%,transparent 35%),
+
+    radial-gradient(circle at bottom right,#FFEEDB 0%,transparent 40%),
+
+    linear-gradient(135deg,
+    #FFF8F5 0%,
+    #FAE5D8 25%,
+    #F4D5E8 55%,
+    #E6DAFF 80%,
+    #FFF7F0 100%);
+
+    background-attachment:fixed;
+
+    min-height:100vh;
+}
+
+/* Light transparent effect for sections */
+
+section{
+    position:relative;
+    z-index:1;
+}
+
+/* Glass cards */
+
+.card,
+.food-card,
+.category-card,
+.why-card{
+
+    background:rgba(255,255,255,.72);
+
+    backdrop-filter:blur(12px);
+
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,.45);
+}
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+
+    background:rgba(42,17,75,.88) !important;
+
+    backdrop-filter:blur(14px);
+
+    -webkit-backdrop-filter:blur(14px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.navbar-brand{
+
+    color:#fff !important;
+
+    font-size:30px;
+
+    font-weight:700;
+}
+
+.nav-link{
+
+    color:#fff !important;
+
+    font-weight:500;
+
+    margin-left:18px;
+}
+
+.nav-link:hover{
+
+    color:var(--cream)!important;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn{
+
+    border-radius:14px;
+
+    padding:10px 24px;
+
+    font-weight:600;
+
+    transition:.35s;
+}
+
+.btn-primary{
+
+    background:linear-gradient(135deg,#522959,#824D69);
+
+    border:none;
+}
+
+.btn-primary:hover{
+
+    background:linear-gradient(135deg,#2A114B,#522959);
+
+    transform:translateY(-3px);
+}
+
+.btn-success{
+
+    background:linear-gradient(135deg,#824D69,#522959);
+
+    border:none;
+}
+
+.btn-success:hover{
+
+    background:linear-gradient(135deg,#2A114B,#522959);
+
+    transform:translateY(-3px);
+}
+
+.btn-warning{
+
+    background:linear-gradient(135deg,#FAE5D8,#EFC7D8);
+
+    color:#2A114B;
+
+    border:none;
+}
+
+.btn-warning:hover{
+
+    background:linear-gradient(135deg,#824D69,#522959);
+
+    color:#fff;
+}
+
+.btn-outline-light{
+
+    border:2px solid rgba(255,255,255,.7);
+}
+
+.btn-outline-light:hover{
+
+    background:#fff;
+
+    color:#522959;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+
+    padding:90px 0;
+}
+
+.hero h1{
+
+    color:#2A114B;
+
+    font-size:60px;
+
+    font-weight:700;
+}
+
+.hero p{
+
+    color:#5b5b5b;
+
+    font-size:20px;
+
+    margin-top:20px;
+}
+
+.hero img{
+
+    border-radius:28px;
+
+    box-shadow:0 20px 45px rgba(82,41,89,.18);
+}
+
+.hero img:hover{
+
+    transform:scale(1.03);
+}
+
+/* ==========================
+   SECTION TITLES
+========================== */
+
+.section-title{
+
+    color:#2A114B;
+
+    font-size:42px;
+
+    font-weight:700;
+
+    text-align:center;
+
+    margin-bottom:55px;
+}
+/* ==========================
+   CATEGORY CARDS
+========================== */
+
+.categories{
+    padding:80px 0;
+}
+
+.category-card{
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.78);
+
+    backdrop-filter:blur(12px);
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 12px 30px rgba(82,41,89,.12);
+
+    overflow:hidden;
+
+    cursor:pointer;
+}
+
+.category-card:hover{
+
+    transform:translateY(-10px);
+
+    background:linear-gradient(135deg,#522959,#824D69);
+
+    color:white;
+
+    box-shadow:0 20px 40px rgba(82,41,89,.25);
+}
+
+.category-card img{
+
+    transition:.4s;
+}
+
+.category-card:hover img{
+
+    transform:scale(1.08);
+}
+
+/* ==========================
+   FOOD CARDS
+========================== */
+
+.food-item{
+
+    padding:12px;
+}
+
+.food-item .card{
+
+    border:none;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.80);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 12px 30px rgba(82,41,89,.12);
+}
+
+.food-item .card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 22px 45px rgba(82,41,89,.22);
+}
+
+.food-item img{
+
+    height:240px;
+
+    object-fit:cover;
+
+    transition:.4s;
+}
+
+.food-item .card:hover img{
+
+    transform:scale(1.05);
+}
+
+.food-item .card-body{
+
+    padding:22px;
+}
+
+.food-item h5{
+
+    color:#2A114B;
+
+    font-weight:600;
+}
+
+.price{
+
+    color:#522959;
+
+    font-size:24px;
+
+    font-weight:700;
+}
+
+/* ==========================
+   WHY US
+========================== */
+
+.why-card{
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.80);
+
+    backdrop-filter:blur(12px);
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 12px 30px rgba(82,41,89,.12);
+}
+
+.why-card:hover{
+
+    background:linear-gradient(135deg,#522959,#824D69);
+
+    color:white;
+
+    transform:translateY(-10px);
+}
+
+/* ==========================
+   FORMS
+========================== */
+
+.form-control,
+.form-select{
+
+    border-radius:14px;
+
+    border:1px solid #ddd;
+
+    background:rgba(255,255,255,.85);
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#824D69;
+
+    box-shadow:0 0 12px rgba(130,77,105,.25);
+}
+
+/* ==========================
+   TABLE
+========================== */
+
+.table{
+
+    background:rgba(255,255,255,.85);
+
+    border-radius:16px;
+
+    overflow:hidden;
+}
+
+.table thead{
+
+    background:#522959;
+
+    color:#fff;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+
+    background:linear-gradient(135deg,#2A114B,#522959);
+
+    color:white;
+
+    padding:60px 0;
+
+    margin-top:80px;
+}
+
+footer a{
+
+    color:#FAE5D8;
+
+    text-decoration:none;
+}
+
+footer a:hover{
+
+    color:white;
+}
+
+.social i{
+
+    font-size:24px;
+
+    margin-right:15px;
+}
+
+.social i:hover{
+
+    transform:scale(1.2);
+
+    color:#FAE5D8;
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#522959;
+
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F4EAF6;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:992px){
+
+.hero{
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+.food-item{
+
+width:50%;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:34px;
+
+}
+
+.section-title{
+
+font-size:30px;
+
+}
+
+.food-item{
+
+width:100%;
+
+}
+
+}
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:
+radial-gradient(circle at 10% 20%,rgba(250,229,216,.55),transparent 35%),
+radial-gradient(circle at 90% 15%,rgba(130,77,105,.22),transparent 35%),
+radial-gradient(circle at 30% 80%,rgba(216,198,247,.30),transparent 35%),
+radial-gradient(circle at 90% 90%,rgba(255,238,219,.45),transparent 35%);
+
+z-index:-1;
+}
